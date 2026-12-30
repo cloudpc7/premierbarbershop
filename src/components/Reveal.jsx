@@ -1,19 +1,8 @@
-import { animated, useInView } from '@react-spring/web';
-import { SPRING } from '../constants/motion.js';
+import { classNames } from '../utils/classNames.js';
 
-const ONCE_IN_VIEW = { once: true, amount: 0.3 };
-
-// Uncovers its content from left to right, like one pass of a razor, when it first comes into view.
-// Use it for one thing on a page, such as a big heading. Never for the photo at the top: that would show later.
+// Uncovers its content from left to right, like one pass of a razor, when the page opens.
+// Use it for one thing at the top of a page, such as the big heading. Never for the photo there: that would show later.
+// The movement is in global.css and not in react-spring, so the heading doesn't wait until the script has loaded.
 export default function Reveal({ className, children }) {
-  const [ref, { covered }] = useInView(
-    () => ({ from: { covered: 100 }, to: { covered: 0 }, config: SPRING.stroke }),
-    ONCE_IN_VIEW,
-  );
-
-  return (
-    <div ref={ref} className={className}>
-      <animated.div style={{ clipPath: covered.to((share) => (share > 0 ? `inset(0 ${share}% 0 0)` : 'none')) }}>{children}</animated.div>
-    </div>
-  );
+  return <div className={classNames('reveal', className)}>{children}</div>;
 }

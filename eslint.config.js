@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   // functions/ has its own ESLint setup.
-  globalIgnores(['dist', 'dist-ssr', 'functions', '.firebase']),
+  globalIgnores(['dist', 'dist-ssr', 'dist-online', 'functions', '.firebase']),
   {
     files: ['**/*.{js,jsx,cjs}'],
     extends: [

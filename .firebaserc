@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-premierbarbershop",
+    "online": "premierbarbershop"
+  }
+}

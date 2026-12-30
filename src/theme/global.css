@@ -163,6 +163,13 @@
   &:hover, &[aria-current="page"] { color: var(--surface-accent, var(--color-brand-primary)); }
 }
 
+/* A link on a line of its own: tall enough to hit with a thumb. */
+@utility tap-area {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 /* ---------- Cards ---------- */
 @utility card {
   display: flex;
@@ -297,5 +304,14 @@ html:has(dialog:modal) { overflow: hidden; }
   transform: skewX(-45deg);
   animation: pole 700ms linear infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+/* One long, even stroke. See Reveal.jsx. */
+@utility reveal {
+  animation: reveal 900ms cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 @keyframes pole { to { transform: translateX(-24px) skewX(-45deg); } }

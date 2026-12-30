@@ -33,4 +33,6 @@ export function getWeeks(day) {
 const format = (options) => (day) => toDate(day).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
 export const getWeekday = format({ weekday: 'long' }); // Monday
 export const formatDay = format({ weekday: 'long', month: 'long', day: 'numeric' }); // Monday, January 4
+// "Today", "Tomorrow", or nothing for other days.
+export const getNearDay = (day, today) => ({ [today]: 'Today', [addDays(today, 1)]: 'Tomorrow' })[day];
 export const formatMonth = format({ month: 'long', year: 'numeric' }); // January 2027

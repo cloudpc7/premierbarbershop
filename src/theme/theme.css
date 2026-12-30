@@ -1,8 +1,7 @@
 /* Premier Barbers theme for Tailwind CSS v4
    Exported from the Figma file Route66Barbers (Premier Light mode; the site has no dark mode).
-   Tokens only. Components and theme switching are in global.css. */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;500;600&display=swap");
+   Tokens only. Components and theme switching are in global.css. A new export asks Google for the fonts, with two lines
+   of @import here. Take them out again: the fonts are in fonts.css, which is faster. */
 @import "tailwindcss";
 
 /* Palette, type, radius, shadow and breakpoints */

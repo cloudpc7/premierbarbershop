@@ -1,4 +1,4 @@
-import { getBookingDays, getErrors, getTimes, isFullDay, startBooking, withDay } from '../utils/booking.js';
+import { getBookingDays, getErrors, getTimes, groupByDay, isFullDay, startBooking, withDay } from '../utils/booking.js';
 
 const MONDAY = '2027-01-04';
 const SUNDAY = '2027-01-10';
@@ -40,4 +40,13 @@ test('a phone number needs 10 digits, in any style', () => {
   expect(getPhoneError(' ')).toBe('Enter your phone number.');
   expect(getPhoneError('555-0100')).toBe('Enter a phone number with 10 digits.');
   ['9095550100', '(909) 555-0100', '+1 909 555 0100'].forEach((phone) => expect(getPhoneError(phone)).toBe(false));
+});
+
+test('the shop gets its bookings by day, with the earliest first', () => {
+  const [late, early, nextYear] = [['2026-12-31', '14:00'], ['2026-12-31', '09:00'], ['2027-01-02', '10:00']].map(([day, time]) => ({ day, time }));
+  expect(groupByDay([nextYear, late, early])).toEqual([
+    { day: '2026-12-31', bookings: [early, late] },
+    { day: '2027-01-02', bookings: [nextYear] },
+  ]);
+  expect(groupByDay([])).toEqual([]);
 });

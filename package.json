@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.js",
+    "build:online": "vite build --outDir dist-online && node scripts/online.js && node scripts/prerender.js dist-online",
+    "deploy": "npm run build:online && firebase deploy --only hosting --public dist-online --project online && npm run test:live",
     "lint": "eslint .",
     "test": "jest",
-    "emulators": "npm run build && firebase emulators:start --only hosting",
+    "emulators": "npm run build && firebase emulators:start --only hosting,firestore",
     "test:hosting": "firebase emulators:exec --only hosting --project demo-premierbarbershop \"node --test scripts/hosting.check.js\"",
+    "test:live": "node scripts/hosting.check.js online",
     "test:firestore": "firebase emulators:exec --only firestore --project demo-premierbarbershop \"node --test scripts/firestore.check.js\"",
     "inventory:download": "node scripts/inventory.js download",
     "inventory:upload": "node scripts/inventory.js upload",
@@ -17,6 +20,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/bebas-neue": "^6.0.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
@@ -24,6 +29,7 @@
     "@react-spring/web": "^10.1.2",
     "@reduxjs/toolkit": "^2.17.0",
     "@tailwindcss/vite": "^4.3.5",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.3.3",

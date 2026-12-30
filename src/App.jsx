@@ -1,14 +1,21 @@
 import { lazy, Suspense } from 'react';
 import { useReducedMotion } from '@react-spring/web';
-import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router';
+import { Outlet, Route, Routes, useLocation } from 'react-router';
 import BookPage from './app/pages/book/Page.jsx';
 import BookedPage from './app/pages/book/confirmed/Page.jsx';
+import ContactPage from './app/pages/contact/Page.jsx';
 import HomePage from './app/pages/home/Page.jsx';
+import InfoPage from './app/pages/info/Page.jsx';
 import NotFoundPage from './app/pages/not-found/Page.jsx';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
-import { BOOKED_PATH, BOOK_LINK } from './constants/navigation.js';
+import { GUIDES } from './constants/guides.js';
+import { BOOKED_PATH, BOOK_LINK, CONTACT_LINK, SHOP_PATH } from './constants/navigation.js';
+import { SERVICE_PAGES } from './constants/services.js';
 import { useNavigationScroll } from './hooks/useNavigationScroll.js';
+
+// Only the shop opens this page, so visitors don't download it.
+const ShopPage = lazy(() => import('./app/pages/shop/Page.jsx'));
 
 // The shared components in every look. Only while developing: they aren't part of the finished site.
 const PrimitivesPage = import.meta.env.DEV ? lazy(() => import('./app/pages/primitives/Page.jsx')) : null;
@@ -37,22 +44,24 @@ function Layout() {
 }
 
 // A new page goes in src/app/pages, gets a <Route> here, and an entry in constants/seo.js.
+// This needs a router around it: main.jsx has the one for browsers, and entry-server.jsx the one for the build.
 export default function App() {
   // Turns off every react-spring animation for people who turned off motion on their device.
   useReducedMotion();
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path={BOOK_LINK.to} element={<BookPage />} />
-          <Route path={BOOKED_PATH} element={<BookedPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-        {PrimitivesPage && <Route path="/primitives" element={<Suspense><PrimitivesPage /></Suspense>} />}
-        {ComponentsPage && <Route path="/components" element={<Suspense><ComponentsPage /></Suspense>} />}
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        {[...SERVICE_PAGES, ...GUIDES].map((page) => <Route key={page.path} path={page.path} element={<InfoPage {...page} />} />)}
+        <Route path={CONTACT_LINK.to} element={<ContactPage />} />
+        <Route path={BOOK_LINK.to} element={<BookPage />} />
+        <Route path={BOOKED_PATH} element={<BookedPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+      <Route path={SHOP_PATH} element={<Suspense><ShopPage /></Suspense>} />
+      {PrimitivesPage && <Route path="/primitives" element={<Suspense><PrimitivesPage /></Suspense>} />}
+      {ComponentsPage && <Route path="/components" element={<Suspense><ComponentsPage /></Suspense>} />}
+    </Routes>
   );
 }

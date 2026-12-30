@@ -16,7 +16,7 @@ export default function BarberCard({ name, specialty, bio, photo, photoAlt }) {
       className="group relative shadow-sm transition-shadow hover:border-brand-primary hover:shadow-md hover:ring-1 hover:ring-brand-primary max-md:flex-row"
       media={<CardPhoto photo={photo} alt={photoAlt ?? `Portrait of ${name}`} icon={faUser} className="max-md:size-24 md:h-80" />}
       footer={
-        <TextLink to={BOOK_LINK.to} state={{ barber: name }} className="group-hover:underline after:absolute after:inset-0">Book with {name.split(' ')[0]}</TextLink>
+        <TextLink to={BOOK_LINK.to} state={{ barber: name }} className="tap-area -my-2.5 group-hover:underline after:absolute after:inset-0">Book with {name.split(' ')[0]}</TextLink>
       }
     >
       {bio && <p className="text-subdued">{bio}</p>}

@@ -33,7 +33,7 @@ export default function ComponentsPage() {
           <div className="flex flex-col gap-3">
             <Button href={`tel:${site.phone}`} block>Call the shop</Button>
             <Button to="/book" variant="outline" block>Change or cancel</Button>
-            <TextLink to="/" variant="plain" className="self-center py-0.5 text-caption underline">Back to home</TextLink>
+            <TextLink to="/" variant="plain" className="tap-area self-center text-caption underline">Back to home</TextLink>
           </div>
         </div>
       </Section>

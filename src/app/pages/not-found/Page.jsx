@@ -16,7 +16,7 @@ export default function NotFoundPage() {
         <Heading level={1} size="header">Page not found</Heading>
         <p className="text-balance text-subdued">That page doesn&apos;t exist or has moved. You can still book a cut from here.</p>
         <Button to={BOOK_LINK.to}>Book a cut</Button>
-        <TextLink to="/" variant="plain" className="py-0.5 text-caption underline">Back to home</TextLink>
+        <TextLink to="/" variant="plain" className="tap-area text-caption underline">Back to home</TextLink>
       </div>
     </Section>
   );

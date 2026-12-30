@@ -1,6 +1,8 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { BrowserRouter } from 'react-router';
 import App from '../App.jsx';
+import { HERO } from '../constants/home.js';
 import { NAV_LINKS } from '../constants/navigation.js';
 import { pages, site } from '../constants/seo.js';
 
@@ -14,7 +16,7 @@ beforeEach(() => {
 
 function open(address) {
   window.history.replaceState(null, '', address);
-  return { user: userEvent.setup(), ...render(<App />) };
+  return { user: userEvent.setup(), ...render(<App />, { wrapper: BrowserRouter }) };
 }
 
 test('every link in the header goes to its section, and the keyboard focus moves along', async () => {
@@ -23,12 +25,15 @@ test('every link in the header goes to its section, and the keyboard focus moves
   expect(goneTo).toEqual([]);
 
   const nav = screen.getByRole('navigation', { name: 'Main' });
-  for (const { to, label } of NAV_LINKS) {
+  for (const { to, label } of NAV_LINKS.filter((link) => link.to.startsWith('/#'))) {
     const id = to.replace('/#', '');
     await user.click(within(nav).getByRole('link', { name: label }));
     expect(goneTo.at(-1)).toBe(id);
     expect(document.getElementById(id)).toHaveFocus();
   }
+  await user.click(within(nav).getByRole('link', { name: 'Contact' }));
+  expect(document.title).toBe(pages['/contact'].title);
+  expect(goneTo.at(-1)).toBe('top');
 });
 
 test('a link in the phone menu closes it, and the focus ends up at the section', async () => {
@@ -65,7 +70,7 @@ test('an address without a page says so, and leads on', async () => {
   expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
   expect(document.title).toBe(`Page not found | ${site.name}`);
   await user.click(screen.getByRole('link', { name: 'Back to home' }));
-  expect(screen.getByRole('heading', { level: 1, name: 'Fresh fades. Sharp lines.' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: HERO.title })).toBeInTheDocument();
 });
 
 test('a button to book opens the booking page at the top, without that button in its header', async () => {

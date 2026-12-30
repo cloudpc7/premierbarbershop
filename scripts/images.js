@@ -2,11 +2,15 @@
 // Each picture is saved as AVIF and WebP in several widths, so a phone never downloads a desktop-sized file.
 // The size is in the file's name, such as shop-front-640x427.avif. A picture is never made larger than its original.
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
-import { join, parse } from 'node:path';
+import { dirname, join, parse } from 'node:path';
 import sharp from 'sharp';
+import { site } from '../src/constants/seo.js';
 
+// It also makes the picture that chat apps and social media show with a link to the site.
 const FROM = 'src/assets/originals';
 const TO = 'src/assets/optimized';
+const SHARE = join('public', site.image);
+const SHARE_PHOTO = 'classic-haircut.jpg';
 const WIDTHS = [160, 320, 640, 960, 1280, 1920];
 const MAX_WIDTH = WIDTHS.at(-1);
 const FORMATS = { avif: { quality: 60 }, webp: { quality: 80 } };
@@ -40,6 +44,29 @@ async function optimize(file) {
   console.log(`${name}: ${toKB(size)} became ${toKB(Math.min(...sizes))} to ${toKB(Math.max(...sizes))}, in ${widths.length} widths`);
 }
 
+// The logo beside a photo, in the size that the pages say: see renderHead in src/constants/seo.js.
+// Most photos aren't in Git. Without this one, the picture that is already there stays.
+async function makeSharePicture() {
+  if (!files.includes(SHARE_PHOTO)) {
+    console.warn(`Kept ${SHARE}. To make it again, put ${SHARE_PHOTO} in ${FROM}.`);
+    return;
+  }
+  const [width, height] = [1200, 630];
+  const photo = await sharp(join(FROM, SHARE_PHOTO)).resize(height, height).toBuffer();
+  const logo = await sharp(join(FROM, 'logo.png')).resize({ width: 500 }).toBuffer({ resolveWithObject: true });
+  const share = await sharp({ create: { width, height, channels: 3, background: site.themeColor } })
+    .composite([
+      { input: photo, left: width - height, top: 0 },
+      // "lighten" hides the edges of the logo's own black.
+      { input: logo.data, left: Math.round((width - height - logo.info.width) / 2), top: Math.round((height - logo.info.height) / 2), blend: 'lighten' },
+    ])
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  await mkdir(dirname(SHARE), { recursive: true });
+  await writeFile(SHARE, share);
+  console.log(`${SHARE}: ${toKB(share.length)}`);
+}
+
 await mkdir(TO, { recursive: true });
 const files = (await readdir(FROM)).filter((file) => !file.startsWith('.'));
 const names = files.filter((file) => READABLE.test(file)).map(getName);
@@ -50,3 +77,4 @@ for (const file of files) {
   if (READABLE.test(file)) await optimize(file);
   else console.warn(`Skipped ${file}. Save it as a JPG or PNG first.`);
 }
+await makeSharePicture();

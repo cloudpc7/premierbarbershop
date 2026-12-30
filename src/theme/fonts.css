@@ -19,3 +19,21 @@
   font-display: swap;
   src: url("/fonts/route66-nf.woff2") format("woff2");
 }
+
+/* The next two are free (SIL Open Font License), and come from the site itself, so visitors don't wait for another one.
+   They have the letters of Western European languages. */
+
+/* The text font, in every weight. index.html loads it early too. */
+@font-face {
+  font-family: "DM Sans";
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2") format("woff2");
+}
+
+/* The heading font where Route 66 NF is missing, such as on the published site: see scripts/online.js. */
+@font-face {
+  font-family: "Bebas Neue";
+  font-display: swap;
+  src: url("@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2") format("woff2");
+}

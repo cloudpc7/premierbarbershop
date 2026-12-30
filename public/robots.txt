@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://premierbarbers66.com/sitemap.xml

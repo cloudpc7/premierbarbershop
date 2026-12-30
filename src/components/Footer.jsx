@@ -1,37 +1,47 @@
 import Heading from './Heading.jsx';
 import Logo from './Logo.jsx';
 import TextLink from './TextLink.jsx';
+import { CONTACT_LINK, GUIDE_LINKS, SERVICE_LINKS } from '../constants/navigation.js';
 import { site } from '../constants/seo.js';
-import { formatAddress, formatHours, formatPhone, getMapUrl } from '../utils/shop.js';
+import { formatAddress, formatHours, formatPhone, getMapUrl, getSiteName } from '../utils/shop.js';
 
-const COLUMN = 'flex min-w-0 flex-col gap-2 text-caption text-subdued';
-const LINK = 'w-fit max-w-full py-0.5 wrap-break-word';
-
-// The bottom of every page, with the facts from constants/seo.js. The "Contact" links go here.
-export default function Footer() {
+function Column({ title, links = [], children }) {
   return (
-    <footer id="contact" tabIndex={-1} className="section surface-muted outline-none">
-      <div className="container-page grid gap-(--grid-gutter) md:grid-cols-2 lg:grid-cols-4">
-        <div className={COLUMN}>
+    <div className="flex min-w-0 flex-col text-caption text-subdued">
+      <Heading level={2} size="label" className="mb-1 text-text-primary">{title}</Heading>
+      {children}
+      <ul>
+        {links.map(({ label, ...link }) => (
+          <li key={label}><TextLink variant="plain" {...link} className="tap-area max-w-full wrap-anywhere">{label}</TextLink></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// The bottom of every page, with the facts from constants/seo.js, and a link to every page about the shop.
+export default function Footer() {
+  const ways = [
+    { href: `tel:${site.phone}`, label: formatPhone(site.phone) },
+    { href: `mailto:${site.email}`, label: site.email },
+    ...site.social.map((url) => ({ href: url, label: getSiteName(url) })),
+  ];
+
+  return (
+    <footer className="section surface-muted">
+      <div className="container-page grid gap-(--grid-gutter) md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-2 text-caption text-subdued">
           <Logo className="h-24" />
           <p className="text-button text-text-primary">{site.name}</p>
           <p>Sharp cuts since 2015.</p>
         </div>
-        <div className={COLUMN}>
-          <Heading level={2} size="label" className="text-text-primary">Hours</Heading>
+        <Column title="Hours" links={[{ to: CONTACT_LINK.to, label: 'Hours and directions' }]}>
           <p>{formatHours(site.hours)}</p>
-        </div>
-        <div className={COLUMN}>
-          <Heading level={2} size="label" className="text-text-primary">Visit</Heading>
-          <TextLink variant="plain" href={getMapUrl(site.address)} className={LINK}>{formatAddress(site.address)}</TextLink>
-        </div>
-        <div className={COLUMN}>
-          <Heading level={2} size="label" className="text-text-primary">Contact</Heading>
-          <div className="flex flex-col">
-            <TextLink variant="plain" href={`tel:${site.phone}`} className={LINK}>{formatPhone(site.phone)}</TextLink>
-            <TextLink variant="plain" href={`mailto:${site.email}`} className={LINK}>{site.email}</TextLink>
-          </div>
-        </div>
+        </Column>
+        <Column title="Visit us in Rialto" links={[{ href: getMapUrl(site.address), label: formatAddress(site.address) }]} />
+        <Column title="Cuts and shaves" links={SERVICE_LINKS} />
+        <Column title="Barber guides" links={GUIDE_LINKS} />
+        <Column title="Contact" links={ways} />
       </div>
     </footer>
   );

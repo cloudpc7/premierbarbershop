@@ -8,6 +8,9 @@ import Section from '../../../components/Section.jsx';
 const THEMES = [{ value: 'premier', label: 'Premier' }, { value: 'route66', label: 'Route 66' }];
 const FONTS = [{ value: 'premier', label: 'Premier' }, { value: 'bold', label: 'Bold' }, { value: 'classic', label: 'Classic' }];
 
+// Only this look uses these two fonts, and only this page shows it, so visitors never download them.
+const CLASSIC_FONTS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;500;600&display=swap';
+
 // The frame of /primitives and /components, with switches for the look.
 export default function DemoPage({ title, header, footer, children }) {
   const [theme, setTheme] = useState('premier');
@@ -15,6 +18,7 @@ export default function DemoPage({ title, header, footer, children }) {
 
   return (
     <div data-theme={theme} data-font={font}>
+      {font === 'classic' && <link rel="stylesheet" href={CLASSIC_FONTS} />}
       {header}
       <main>
         <Section surface="inverse">

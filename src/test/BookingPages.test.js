@@ -1,23 +1,24 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expectNoA11yViolations } from '@test-utils';
+import { BrowserRouter } from 'react-router';
+import { expectNoA11yViolations, setDate } from '@test-utils';
 import App from '../App.jsx';
 import { pages } from '../constants/seo.js';
+import { saveBooking } from '../utils/saveBooking.js';
 
-// Only the date is fake: 10:30 on Monday, January 4 at the shop. Everything else runs as usual.
-const REAL = [
-  'hrtime', 'nextTick', 'performance', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback',
-  'cancelIdleCallback', 'setImmediate', 'clearImmediate', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout',
-];
+// The database itself is checked with "npm run test:firestore".
+jest.mock('../utils/saveBooking.js', () => ({ saveBooking: jest.fn() }));
+
 beforeEach(() => {
-  jest.useFakeTimers({ now: new Date('2027-01-04T18:30:00Z'), doNotFake: REAL });
+  setDate('2027-01-04T18:30:00Z'); // 10:30 on Monday, January 4 at the shop.
   window.scrollTo = () => {};
+  saveBooking.mockReset().mockResolvedValue('booking-1');
 });
 afterEach(() => jest.useRealTimers());
 
 function open(address) {
   window.history.replaceState(null, '', address);
-  return { user: userEvent.setup({ delay: null }), ...render(<App />) };
+  return { user: userEvent.setup({ delay: null }), ...render(<App />, { wrapper: BrowserRouter }) };
 }
 
 async function fillIn(user) {
@@ -28,7 +29,7 @@ async function fillIn(user) {
   await user.type(screen.getByRole('textbox', { name: 'Phone' }), '(909) 555-0100');
 }
 
-test('someone can book a cut, see it, and change it', async () => {
+test('someone can book a cut, see it, and change it without booking twice', async () => {
   const { user, container } = open('/book');
   expect(document.title).toBe(pages['/book'].title);
   await expectNoA11yViolations(container);
@@ -37,7 +38,9 @@ test('someone can book a cut, see it, and change it', async () => {
   await fillIn(user);
   await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
 
-  expect(screen.getByRole('heading', { level: 1, name: "You're booked" })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: "You're booked" })).toBeInTheDocument();
+  const booked = { service: 'Hot towel shave', barber: 'Any barber', day: '2027-01-07', time: '10:00', name: 'Sam Lee', phone: '(909) 555-0100' };
+  expect(saveBooking.mock.calls).toEqual([[booked]]);
   expect(document.title).toBe(pages['/book/confirmed'].title);
   const getFact = (term) => within(screen.getByRole('main')).getByText(term).nextSibling.textContent;
   expect(getFact('Service')).toBe('Hot towel shave');
@@ -51,6 +54,45 @@ test('someone can book a cut, see it, and change it', async () => {
   expect(screen.getByRole('button', { name: /^Date/ })).toHaveAccessibleName('Date Thursday, January 7');
   expect(screen.getByRole('radio', { name: /^10:00/ })).toBeChecked();
   expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Sam Lee');
+
+  await user.click(screen.getByRole('radio', { name: /^2:00/ }));
+  await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
+  await screen.findByRole('heading', { level: 1, name: "You're booked" });
+  expect(getFact('Time')).toMatch(/^2:00\sPM$/);
+  expect(saveBooking).toHaveBeenLastCalledWith({ ...booked, id: 'booking-1', time: '14:00' });
+}, 20_000);
+
+test('the button waits while a booking is saved, so it is only saved once', async () => {
+  let finish;
+  saveBooking.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+  const { user } = open('/book');
+  await fillIn(user);
+  await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
+  const button = await screen.findByRole('button', { name: 'Booking...' });
+  await user.click(button);
+  await user.type(screen.getByRole('textbox', { name: 'Name' }), '{Enter}');
+  expect(window.location.pathname).toBe('/book');
+  expect(saveBooking).toHaveBeenCalledTimes(1);
+
+  finish('booking-1');
+  expect(await screen.findByRole('heading', { level: 1, name: "You're booked" })).toBeInTheDocument();
+}, 20_000);
+
+test('a booking that was not saved never looks booked, and can be tried again', async () => {
+  saveBooking.mockRejectedValueOnce(new Error('No connection'));
+  const { user, container } = open('/book');
+  await fillIn(user);
+  await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
+
+  const alert = await screen.findByRole('alert');
+  expect(alert).toHaveTextContent("Your booking wasn't saved");
+  expect(within(alert).getByRole('link', { name: 'call the shop' })).toHaveAttribute('href', 'tel:+1-909-990-5119');
+  expect(window.location.pathname).toBe('/book');
+  expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Sam Lee');
+  await expectNoA11yViolations(container);
+
+  await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
+  expect(await screen.findByRole('heading', { level: 1, name: "You're booked" })).toBeInTheDocument();
 }, 20_000);
 
 test('an empty form says what is missing, and goes to the first problem', async () => {

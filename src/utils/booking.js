@@ -1,15 +1,14 @@
 import { BARBERS } from '../constants/home.js';
 import { site } from '../constants/seo.js';
 import { addDays, getTimeNow, getToday, getWeekday } from './days.js';
-import { formatTime } from './shop.js';
+import { formatTime, toPhone } from './shop.js';
 
 // This is a demo: every day has the same times, and one is always taken. A real site would ask a calendar for these.
 const TIMES = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'];
 const TAKEN_TIMES = ['11:00'];
 
 const BOOKING_DAYS = 60; // How far ahead someone can book.
-const PHONE_DIGITS = 10;
-const ANY_BARBER = 'Any barber';
+export const ANY_BARBER = 'Any barber';
 
 const toOption = (name) => ({ value: name, label: name });
 export const SERVICE_OPTIONS = site.services.map(toOption);
@@ -50,8 +49,7 @@ export function startBooking(known) {
 
 function getPhoneError(phone) {
   if (!phone.trim()) return 'Enter your phone number.';
-  const digits = phone.replace(/\D/g, '').replace(/^1/, ''); // +1 is the country
-  return digits.length !== PHONE_DIGITS && 'Enter a phone number with 10 digits.';
+  return !toPhone(phone) && 'Enter a phone number with 10 digits.';
 }
 
 export const getErrors = ({ day, time, name, phone }) => ({
@@ -60,3 +58,9 @@ export const getErrors = ({ day, time, name, phone }) => ({
   name: !name.trim() && 'Enter your name.',
   phone: getPhoneError(phone),
 });
+
+// For the shop's page: a list of { day, bookings }, with the earliest day and time first.
+export function groupByDay(bookings) {
+  const sorted = bookings.toSorted((a, b) => `${a.day} ${a.time}`.localeCompare(`${b.day} ${b.time}`));
+  return [...new Set(sorted.map(({ day }) => day))].map((day) => ({ day, bookings: sorted.filter((booking) => booking.day === day) }));
+}
