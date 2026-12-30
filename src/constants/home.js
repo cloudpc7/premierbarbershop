@@ -43,7 +43,7 @@ export const SERVICES = {
 export const REASONS = {
   title: 'Built on craft',
   items: [
-    { title: 'Skilled barbers', text: 'Experienced hands and attention to detail on every cut.' },
+    { title: 'Skilled barbers', text: 'Experienced hands and attention to detail.' },
     { title: 'Clean and sharp', text: 'Fresh tools and a tidy shop, every appointment.' },
     { title: 'Easy booking', text: 'Pick a service and a time in a few taps.' },
   ],
