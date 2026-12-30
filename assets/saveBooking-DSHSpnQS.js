@@ -1,0 +1,1 @@
+import{a,i,n,o,r}from"./firebase-Bb8hbUvO.js";async function e({id:e,service:t,barber:s,day:c,time:l,name:u,phone:d}){let f=r(n,`bookings`),p=e?i(f,e):i(f);return await o(p,{service:t,barber:s,day:c,time:l,name:u,phone:d,savedAt:a()}),p.id}export{e as saveBooking};
