@@ -61,7 +61,11 @@ Also good to know:
 
 <https://premierbarbershop.web.app>, with the shop's page at <https://premierbarbershop.web.app/shop>. It is on Firebase Hosting, in the project `premierbarbershop`.
 
-To publish a newer version, run `npm run deploy`. That needs the Firebase account that owns the project: `npx firebase login:use` with its email address picks it for this folder. It checks the site afterwards. To take the site offline, run `npx firebase hosting:disable --project online`.
+**Every push to `main` publishes the site.** GitHub runs [publish.yml](.github/workflows/publish.yml): it tests the site, publishes it and checks it there, which takes a few minutes. If a test fails, the published site stays as it was, and GitHub sends an email. The [Actions page](https://github.com/cloudpc7/premierbarbershop/actions) shows every run, and its "Run workflow" button publishes again without a change.
+
+GitHub signs in as `github-publish@premierbarbershop.iam.gserviceaccount.com`, which may only publish to Hosting. There is no key to keep safe: Google checks that the request comes from the `main` branch of this repo.
+
+To publish from this computer instead, run `npm run deploy`. That needs the Firebase account that owns the project: `npx firebase login:use` with its email address picks it for this folder. To take the site offline, run `npx firebase hosting:disable --project online`. The next push puts it back, unless you turn off the workflow on the Actions page first.
 
 [scripts/online.js](scripts/online.js) takes the paid font out of it, which the site doesn't use: see [The fonts](#the-fonts).
 
@@ -71,7 +75,7 @@ To publish a newer version, run `npm run deploy`. That needs the Firebase accoun
 
 1. Make sure that the shop gets the bookings.
 2. Take the line with `X-Robots-Tag` out of [firebase.json](firebase.json).
-3. Run `npm run deploy`. It also checks that the line is gone from the published site.
+3. Push that to `main`. The workflow publishes it, and checks that the line is gone from the published site.
 
 `/shop` and `/book/confirmed` stay out after that too, because they have `noindex: true` in [src/constants/seo.js](src/constants/seo.js).
 

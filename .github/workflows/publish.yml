@@ -1,0 +1,44 @@
+# Tests the site and publishes it after every push to main. If a step fails, the steps after it don't run, so a version
+# that fails its tests never goes online. See "The published site" in README.md.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # The "Run workflow" button on GitHub, to publish again without a change.
+
+# One at a time, so an older version can't land on top of a newer one.
+concurrency:
+  group: publish
+
+permissions:
+  contents: read
+  id-token: write # Lets Google check that it is this workflow that signs in.
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # The long codes are exact versions. A name like "v7" could be pointed at other code later.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:hosting
+
+      # Signs in to Firebase without a password or key. Google only accepts this workflow on the main branch of this repo.
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/358125545795/locations/global/workloadIdentityPools/github/providers/premierbarbershop
+          service_account: github-publish@premierbarbershop.iam.gserviceaccount.com
+      # Publishes the site, and then checks it at its own address.
+      - run: npm run deploy
