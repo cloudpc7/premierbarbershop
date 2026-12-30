@@ -75,7 +75,7 @@ test('an address without a page says so, and leads on', async () => {
 
 test('a button to book opens the booking page at the top, without that button in its header', async () => {
   const { user } = open('/');
-  await user.click(screen.getByRole('link', { name: 'Book now' }));
+  await user.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Book now' }));
   expect(screen.getByRole('heading', { level: 1, name: 'Book your cut' })).toBeInTheDocument();
   expect(goneTo.at(-1)).toBe('top');
   expect(screen.getByRole('main')).toHaveFocus();

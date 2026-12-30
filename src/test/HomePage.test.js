@@ -29,12 +29,31 @@ test('it shows every service, barber and review', () => {
   REVIEWS.items.forEach(({ text }) => expect(screen.getByText(text)).toBeInTheDocument());
 });
 
-test('every button to book goes to the booking page', () => {
+test('every button to book goes to the booking page, and has the same name outside the hero', () => {
   renderWithProviders(<HomePage />);
   const links = screen.getAllByRole('link', { name: /^Book/ });
-  expect(links).toHaveLength(6);
   links.forEach((link) => expect(link).toHaveAttribute('href', '/book'));
+  expect(links.map(({ textContent }) => textContent)).toEqual([
+    'Book a cut', ...SERVICES.items.map(({ name }) => `Book this service: ${name}`), 'Book now', 'Book now',
+  ]);
   expect(screen.getByRole('link', { name: 'View services' })).toHaveAttribute('href', '/#services');
+});
+
+test('the photos of the barbers are one list without cards, from the whole group to the one in black and white', () => {
+  renderWithProviders(<HomePage />);
+  const barbers = within(screen.getByRole('region', { name: BARBERS.title }));
+  const photos = within(barbers.getByRole('list')).getAllByRole('img');
+  expect(photos.map(({ alt }) => alt)).toEqual([
+    'Barbers joking around while one of them cuts a customer’s hair',
+    'A barber lining up the front of a customer’s hair with clippers',
+    'A barber styling a customer in the chair',
+  ]);
+  expect(barbers.queryByRole('article')).not.toBeInTheDocument();
+});
+
+test('it says once where the reviews are from', () => {
+  renderWithProviders(<HomePage />);
+  expect(screen.getAllByText(/Facebook/)).toHaveLength(1);
 });
 
 test('it has no accessibility problems', async () => {

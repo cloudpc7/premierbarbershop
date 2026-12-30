@@ -12,8 +12,10 @@ export default function ShopPage() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-10 flex h-(--nav-height) items-center border-b border-border-default bg-bg-surface px-(--container-padding)">
-        <Logo priority className="h-[calc(var(--nav-height)-0.5rem)]" />
+      <header className="sticky top-0 z-10 h-(--nav-height) border-b border-border-default bg-bg-page">
+        <div className="container-page flex h-full items-center">
+          <Logo priority className="h-[calc(var(--nav-height)-0.5rem)]" />
+        </div>
       </header>
       <main className="container-page flex-1 py-8 md:py-12">
         <Bookings />

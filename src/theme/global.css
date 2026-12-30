@@ -70,7 +70,7 @@
 }
 @utility section {
   padding-block: var(--section-padding-y);
-  background: var(--surface-bg, transparent);
+  background-color: var(--surface-bg, transparent);
   color: var(--surface-fg, inherit);
 }
 @utility stack {
@@ -89,7 +89,6 @@
 
 /* ---------- Surface variants (add to a section) ---------- */
 @utility surface-page { --surface-bg: var(--color-bg-page); }
-@utility surface-soft { --surface-bg: var(--color-bg-surface); }
 @utility surface-muted { --surface-bg: var(--color-bg-muted); }
 @utility surface-inverse {
   --surface-bg: var(--color-bg-inverse);
@@ -161,6 +160,7 @@
   align-items: center;
   min-height: 2.75rem;
   &:hover, &[aria-current="page"] { color: var(--surface-accent, var(--color-brand-primary)); }
+  &[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.375rem; }
 }
 
 /* A link on a line of its own: tall enough to hit with a thumb. */
@@ -176,7 +176,7 @@
   flex-direction: column;
   gap: var(--stack-gap);
   padding: var(--card-padding);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-card);
@@ -193,19 +193,24 @@
   border-radius: var(--radius-image);
 }
 
-/* A still barber pole along the top edge, for the few cards that should stand out. The stripes of Pole.jsx turn. */
+/* A still barber pole along the top edge: between two sections with the same background, and with card-pole on the few
+   cards that should stand out. The stripes of Pole.jsx turn. */
+@utility pole-top {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-accent-default) 0 8px,
+    var(--color-accent-on-accent) 8px 12px,
+    var(--color-brand-secondary) 12px 20px,
+    var(--color-accent-on-accent) 20px 24px
+  );
+  background-position: top;
+  background-size: 100% 0.5rem;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
 @utility card-pole {
-  --pole: 0.5rem;
-  padding-top: calc(var(--card-padding) + var(--pole));
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-accent-default) 0 8px,
-      var(--color-accent-on-accent) 8px 12px,
-      var(--color-brand-secondary) 12px 20px,
-      var(--color-accent-on-accent) 20px 24px
-    ) border-box top / 100% var(--pole) no-repeat,
-    var(--color-bg-surface);
+  @apply pole-top;
+  padding-top: calc(var(--card-padding) + 0.5rem);
 }
 
 /* ---------- Form ---------- */
@@ -223,7 +228,7 @@
   font-size: var(--text-body);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-input);
   &::placeholder { color: var(--color-text-muted); }
   &[aria-invalid="true"], &[data-invalid] { border-color: var(--color-feedback-error-text); }
@@ -232,7 +237,7 @@
 }
 @utility field-error { color: var(--color-feedback-error-text); }
 
-/* Time slots: a label with a radio button in it. The inner shadow makes the border look 2px wide without moving anything. */
+/* Time slots: a label with a radio button in it. */
 @utility choice {
   display: inline-flex;
   align-items: center;
@@ -242,16 +247,15 @@
   padding-inline: 0.5rem;
   background: var(--color-bg-page);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-button);
   font-weight: 600;
   cursor: pointer;
   &:hover { border-color: var(--color-border-focus); }
   &:has(:checked) {
-    background: var(--color-feedback-info-bg);
-    color: var(--color-feedback-info-text);
-    border-color: var(--color-border-focus);
-    box-shadow: inset 0 0 0 1px var(--color-border-focus);
+    background: var(--color-brand-primary);
+    color: var(--color-brand-on-primary);
+    border-color: var(--color-brand-primary);
   }
   &:has(:disabled) { background: var(--color-bg-disabled); color: var(--color-text-disabled); border-color: var(--color-border-default); cursor: not-allowed; }
 }

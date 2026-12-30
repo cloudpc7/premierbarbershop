@@ -54,6 +54,34 @@ test('the date field opens a calendar, and shows the day once it is picked', asy
   expect(field).toHaveFocus();
 });
 
+test('the calendar lies over the page, so it closes when someone goes on somewhere else', async () => {
+  const { user } = renderWithProviders(<><DateField value="2027-01-07" onChange={() => {}} min="2027-01-04" /><Input label="Name" /></>);
+  const field = screen.getByRole('button', { name: /^Date/ });
+  const name = screen.getByRole('textbox', { name: 'Name' });
+  const expectClosed = () => waitFor(() => expect(screen.queryByRole('grid')).not.toBeInTheDocument());
+
+  await user.click(field);
+  await user.click(screen.getByRole('button', { name: 'Next month' }));
+  expect(field).toHaveAttribute('aria-expanded', 'true');
+  await user.click(name);
+  await expectClosed();
+  expect(name).toHaveFocus();
+
+  await user.click(field);
+  await user.tab(); // previous month, which is still there on the first month
+  await user.tab(); // next month
+  await user.tab(); // the day
+  expect(field).toHaveAttribute('aria-expanded', 'true');
+  await user.tab();
+  expect(name).toHaveFocus();
+  await expectClosed();
+});
+
+test('a group of choices is described by its hint and its error', () => {
+  renderWithProviders(<ChoiceGroup legend="Time" name="time" hint="Choose a date first." options={TIMES} value="" error="Pick a time." />);
+  expect(screen.getByRole('radiogroup', { name: 'Time' })).toHaveAccessibleDescription('Choose a date first. Pick a time.');
+});
+
 test('an optional field says so', () => {
   renderWithProviders(<Input label="Note" optional />);
   expect(screen.getByRole('textbox', { name: 'Note (optional)' })).not.toBeRequired();

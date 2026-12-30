@@ -1,5 +1,5 @@
 // A step of "npm run build:online": takes the paid heading font out of dist-online, so it isn't published without a
-// license for that address. The headings then use the next font in global.css: prerender.js loads that one early.
+// license for that address. The site doesn't use it: see "The fonts" in README.md.
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 

@@ -12,11 +12,11 @@ export default function NotFoundPage() {
 
   return (
     <Section aria-label="Page not found">
-      <div className="stack items-center text-center">
-        <Heading level={1} size="header">Page not found</Heading>
+      <div className="stack text-center sm:items-center">
+        <Heading level={1} size="page">Page not found</Heading>
         <p className="text-balance text-subdued">That page doesn&apos;t exist or has moved. You can still book a cut from here.</p>
-        <Button to={BOOK_LINK.to}>Book a cut</Button>
-        <TextLink to="/" variant="plain" className="tap-area text-caption underline">Back to home</TextLink>
+        <Button to={BOOK_LINK.to}>{BOOK_LINK.label}</Button>
+        <TextLink to="/" variant="plain" className="tap-area self-center text-caption underline">Back to home</TextLink>
       </div>
     </Section>
   );

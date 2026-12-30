@@ -14,7 +14,7 @@ const CLASSIC_FONTS = 'https://fonts.googleapis.com/css2?family=Playfair+Display
 // The frame of /primitives and /components, with switches for the look.
 export default function DemoPage({ title, header, footer, children }) {
   const [theme, setTheme] = useState('premier');
-  const [font, setFont] = useState('premier');
+  const [font, setFont] = useState('bold');
 
   return (
     <div data-theme={theme} data-font={font}>

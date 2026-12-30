@@ -25,9 +25,9 @@ function isOpen(day, time) {
   return day > today || (day === today && time > getTimeNow());
 }
 
-const isFree = (day, time) => !TAKEN_TIMES.includes(time) && (!day || isOpen(day, time));
+const isFree = (day, time) => Boolean(day) && !TAKEN_TIMES.includes(time) && isOpen(day, time);
 
-// The times for <ChoiceGroup>. Without a day yet, it shows every time of a normal day.
+// The times for <ChoiceGroup>. Without a day yet, none of them can be picked.
 export const getTimes = (day) => TIMES.map((time) => ({ value: time, label: formatTime(time), disabled: !isFree(day, time) }));
 
 export const isFullDay = (day) => !TIMES.some((time) => isFree(day, time));
@@ -52,9 +52,10 @@ function getPhoneError(phone) {
   return !toPhone(phone) && 'Enter a phone number with 10 digits.';
 }
 
+// Without a day there are no times to pick from, so then only the day is a problem.
 export const getErrors = ({ day, time, name, phone }) => ({
   day: !day && 'Choose a date.',
-  time: !time && 'Pick a time.',
+  time: Boolean(day) && !time && 'Pick a time.',
   name: !name.trim() && 'Enter your name.',
   phone: getPhoneError(phone),
 });

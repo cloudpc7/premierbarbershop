@@ -1,17 +1,31 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Alert from '../../../components/Alert.jsx';
 import Button from '../../../components/Button.jsx';
 import ChoiceGroup from '../../../components/ChoiceGroup.jsx';
 import Collapse from '../../../components/Collapse.jsx';
 import DateField from '../../../components/DateField.jsx';
+import Heading from '../../../components/Heading.jsx';
 import Input from '../../../components/Input.jsx';
 import Select from '../../../components/Select.jsx';
 import TextLink from '../../../components/TextLink.jsx';
 import { site } from '../../../constants/seo.js';
 import { BARBER_OPTIONS, getBookingDays, getErrors, getTimes, isFullDay, SERVICE_OPTIONS, startBooking, withDay } from '../../../utils/booking.js';
+import { formatDay } from '../../../utils/days.js';
+import { formatTime } from '../../../utils/shop.js';
 
 const PAIR = 'grid gap-4 sm:grid-cols-2';
+
+function Part({ title, children }) {
+  const titleId = useId();
+
+  return (
+    <div role="group" aria-labelledby={titleId} className="flex flex-col gap-6">
+      <Heading level={2} size="subtitle" id={titleId}>{title}</Heading>
+      {children}
+    </div>
+  );
+}
 
 function focusFirstError(form) {
   const field = form.querySelector('[data-invalid], [aria-invalid="true"]');
@@ -29,6 +43,7 @@ export default function BookingForm({ known, onBook }) {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const errors = tried ? getErrors(booking) : {};
+  const { service, day, time } = booking;
   const set = (field) => (value) => setBooking((current) => ({ ...current, [field]: value }));
   const setFrom = (field) => (event) => set(field)(event.target.value);
 
@@ -55,33 +70,44 @@ export default function BookingForm({ known, onBook }) {
   };
 
   return (
-    <form noValidate onSubmit={onSubmit} className="flex flex-col gap-8">
-      <div className={PAIR}>
-        <Select label="Service" options={SERVICE_OPTIONS} value={booking.service} onChange={setFrom('service')} />
-        <Select label="Barber" options={BARBER_OPTIONS} value={booking.barber} onChange={setFrom('barber')} />
-      </div>
-      <DateField
-        {...days} isClosed={isFullDay} value={booking.day}
-        onChange={(day) => setBooking((current) => withDay(current, day))} error={errors.day}
-      />
-      <ChoiceGroup legend="Time" name="time" options={getTimes(booking.day)} value={booking.time} onChange={set('time')} error={errors.time} />
-      <div className={PAIR}>
-        <Input
-          label="Name" placeholder="Your name" autoComplete="name" maxLength={100}
-          value={booking.name} onChange={setFrom('name')} error={errors.name}
+    <form noValidate onSubmit={onSubmit} className="flex flex-col gap-10">
+      <Part title="Your appointment">
+        <div className={PAIR}>
+          <Select label="Service" options={SERVICE_OPTIONS} value={service} onChange={setFrom('service')} />
+          <Select label="Barber" options={BARBER_OPTIONS} value={booking.barber} onChange={setFrom('barber')} />
+        </div>
+        <DateField
+          {...days} isClosed={isFullDay} value={day}
+          onChange={(next) => setBooking((current) => withDay(current, next))} error={errors.day}
         />
-        <Input
-          label="Phone" placeholder="Your phone number" type="tel" autoComplete="tel" maxLength={30}
-          value={booking.phone} onChange={setFrom('phone')} error={errors.phone}
+        <ChoiceGroup
+          legend="Time" hint={day ? undefined : 'Choose a date first.'} name="time" options={getTimes(day)}
+          value={time} onChange={set('time')} error={errors.time}
         />
-      </div>
+      </Part>
+      <Part title="Your details">
+        <div className={PAIR}>
+          <Input
+            label="Name" placeholder="Your name" autoComplete="name" maxLength={100}
+            value={booking.name} onChange={setFrom('name')} error={errors.name}
+          />
+          <Input
+            label="Phone" placeholder="Your phone number" type="tel" autoComplete="tel" maxLength={30}
+            value={booking.phone} onChange={setFrom('phone')} error={errors.phone}
+          />
+        </div>
+      </Part>
       <div>
+        {/* What they are about to book, because the choices can be off the screen by now. */}
+        <Collapse open={Boolean(day && time)}>
+          <p className="pb-4 font-semibold text-balance">{service} on {day && formatDay(day)} at {time && formatTime(time)}</p>
+        </Collapse>
         <Collapse open={failed}>
           <Alert variant="error" title="Your booking wasn't saved" className="mb-4">
             <p>Try again, or <TextLink href={`tel:${site.phone}`} variant="plain" className="underline">call the shop</TextLink> to book.</p>
           </Alert>
         </Collapse>
-        <Button type="submit" variant="secondary" block loading={saving}>{saving ? 'Booking...' : 'Confirm booking'}</Button>
+        <Button type="submit" block loading={saving}>{saving ? 'Booking...' : 'Confirm booking'}</Button>
       </div>
     </form>
   );

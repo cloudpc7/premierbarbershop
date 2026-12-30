@@ -13,7 +13,7 @@ export default function Confirmation({ title, headingLevel = 1, children }) {
       <animated.span style={badge} className="grid size-18 place-items-center rounded-full bg-brand-primary text-brand-on-primary">
         <Icon icon={check} className="size-8" />
       </animated.span>
-      <Heading level={headingLevel} size="header">{title}</Heading>
+      <Heading level={headingLevel} size="page">{title}</Heading>
       <p className="text-subdued">{children}</p>
     </div>
   );

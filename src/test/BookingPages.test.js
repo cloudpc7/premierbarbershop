@@ -62,6 +62,32 @@ test('someone can book a cut, see it, and change it without booking twice', asyn
   expect(saveBooking).toHaveBeenLastCalledWith({ ...booked, id: 'booking-1', time: '14:00' });
 }, 20_000);
 
+test('the form has two parts, and times can be picked once there is a date', async () => {
+  const { user } = open('/book');
+  const appointment = within(screen.getByRole('group', { name: 'Your appointment' }));
+  const details = within(screen.getByRole('group', { name: 'Your details' }));
+  expect(details.getAllByRole('textbox').map(({ name, labels }) => name || labels[0].textContent)).toEqual(['Name', 'Phone']);
+
+  const times = appointment.getByRole('radiogroup', { name: 'Time' });
+  within(times).getAllByRole('radio').forEach((time) => expect(time).toBeDisabled());
+  expect(times).toHaveAccessibleDescription('Choose a date first.');
+
+  await user.click(appointment.getByRole('button', { name: /^Date/ }));
+  await user.click(screen.getByRole('gridcell', { name: 'Thursday, January 7' }));
+  expect(appointment.getByRole('radio', { name: /^10:00/ })).toBeEnabled();
+  expect(times).not.toHaveAccessibleDescription();
+});
+
+test('the choices are repeated above the button once they are made', async () => {
+  const { user } = open('/book');
+  expect(screen.queryByText(/^Classic haircut on/)).not.toBeInTheDocument();
+  await fillIn(user);
+  expect(screen.getByText(/^Classic haircut on/)).toHaveTextContent(/^Classic haircut on Thursday, January 7 at 10:00\sAM$/);
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Service' }), 'Hot towel shave');
+  await user.click(screen.getByRole('radio', { name: /^2:00/ }));
+  expect(screen.getByText(/^Hot towel shave on/)).toHaveTextContent(/^Hot towel shave on Thursday, January 7 at 2:00\sPM$/);
+}, 20_000);
+
 test('the button waits while a booking is saved, so it is only saved once', async () => {
   let finish;
   saveBooking.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
@@ -98,9 +124,10 @@ test('a booking that was not saved never looks booked, and can be tried again', 
 test('an empty form says what is missing, and goes to the first problem', async () => {
   const { user } = open('/book');
   await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
-  ['Choose a date.', 'Pick a time.', 'Enter your name.', 'Enter your phone number.'].forEach((message) => {
+  ['Choose a date.', 'Enter your name.', 'Enter your phone number.'].forEach((message) => {
     expect(screen.getByText(message)).toBeInTheDocument();
   });
+  expect(screen.queryByText('Pick a time.')).not.toBeInTheDocument(); // Nobody can, before there is a date.
   expect(screen.getByRole('button', { name: /^Date/ })).toHaveFocus();
   expect(window.location.pathname).toBe('/book');
 

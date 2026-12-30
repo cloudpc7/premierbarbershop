@@ -10,12 +10,12 @@ import { pages, site } from '../../../constants/seo.js';
 import { usePageTitle } from '../../../hooks/usePageTitle.js';
 import { formatAddress, formatPhone, getMapUrl, getSiteName, listHours } from '../../../utils/shop.js';
 
-const [, { photo, photoAlt }] = BARBERS.items;
+const { photo, photoAlt } = BARBERS.items.find((barber) => barber.photo === 'barber-2');
 
 // Everything someone needs to come by, from the facts in constants/seo.js.
 export default function ContactPage() {
   usePageTitle(pages[CONTACT_LINK.to].title);
-  const book = <Button to={BOOK_LINK.to}>Book online</Button>;
+  const book = <Button to={BOOK_LINK.to}>{BOOK_LINK.label}</Button>;
 
   return (
     <>
@@ -26,7 +26,7 @@ export default function ContactPage() {
         photoAlt={photoAlt}
         actions={<>{book}<Button href={`tel:${site.phone}`} variant="outline">Call the shop</Button></>}
       />
-      <Section surface="soft" aria-label="Hours, address and contact">
+      <Section aria-label="Hours, address and contact">
         <Topic title="Opening hours">
           <Facts items={listHours(site.hours)} />
         </Topic>

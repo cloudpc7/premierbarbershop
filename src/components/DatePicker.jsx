@@ -1,6 +1,8 @@
 import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { animated } from '@react-spring/web';
+import chevron from '../assets/icons/chevron-down.svg';
+import Icon from './Icon.jsx';
 import IconButton from './IconButton.jsx';
 import { usePress } from '../hooks/usePress.js';
 import { addDays, addMonths, formatDay, formatMonth, getMonth, getToday, getWeeks } from '../utils/days.js';
@@ -77,9 +79,9 @@ export default function DatePicker({ label = 'Date', value, onChange, min = getT
       className={classNames('flex w-full max-w-90 flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4 text-text-primary', className)}
     >
       <div className="flex items-center justify-between">
-        <IconButton label="Previous month" disabled={getMonth(cursor) <= getMonth(min)} onClick={() => showMonth(-1)}>‹</IconButton>
+        <IconButton label="Previous month" disabled={getMonth(cursor) <= getMonth(min)} onClick={() => showMonth(-1)}><Icon icon={chevron} className="size-7 rotate-90" /></IconButton>
         <p id={monthId} aria-live="polite">{formatMonth(cursor)}</p>
-        <IconButton label="Next month" disabled={Boolean(max) && getMonth(cursor) >= getMonth(max)} onClick={() => showMonth(1)}>›</IconButton>
+        <IconButton label="Next month" disabled={Boolean(max) && getMonth(cursor) >= getMonth(max)} onClick={() => showMonth(1)}><Icon icon={chevron} className="size-7 -rotate-90" /></IconButton>
       </div>
 
       <div ref={gridRef} role="grid" aria-labelledby={monthId} onKeyDown={onKeyDown} className="flex flex-col gap-2">

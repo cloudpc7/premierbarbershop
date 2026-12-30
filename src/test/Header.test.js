@@ -17,6 +17,19 @@ test('the menu has every link, and closes when one is used', async () => {
   expect(button).toHaveFocus();
 });
 
+test('the header and the menu show which page is open, also to screen readers', async () => {
+  const { user } = renderWithProviders(<Header />, { route: '/contact' });
+  const getCurrent = (name) => within(screen.getByRole('navigation', { name })).getAllByRole('link', { current: 'page' }).map(({ textContent }) => textContent);
+  expect(getCurrent('Main')).toEqual(['Contact']);
+  await user.click(screen.getByRole('button', { name: 'Menu' }));
+  expect(getCurrent('Menu')).toEqual(['Contact']);
+});
+
+test('on the home page no link is the current page, because they go to its sections', () => {
+  renderWithProviders(<Header />, { route: '/' });
+  expect(screen.queryByRole('link', { current: 'page' })).not.toBeInTheDocument();
+});
+
 test('the booking pages leave out the button that leads to them', () => {
   renderWithProviders(<Header showBooking={false} />);
   expect(screen.queryByRole('link', { name: 'Book now' })).not.toBeInTheDocument();

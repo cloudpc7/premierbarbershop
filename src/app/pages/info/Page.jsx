@@ -15,7 +15,7 @@ import { formatPhone } from '../../../utils/shop.js';
 // list of { term, text }. steps, a list of sentences in order. links: other pages to go on to.
 export default function InfoPage({ path, service, title, intro, photo, photoAlt, sections, links, bannerTitle }) {
   usePageTitle(pages[path].title);
-  const book = { to: BOOK_LINK.to, state: { service }, children: 'Book your cut' };
+  const book = { to: BOOK_LINK.to, state: { service }, children: BOOK_LINK.label };
 
   return (
     <>
@@ -32,7 +32,7 @@ export default function InfoPage({ path, service, title, intro, photo, photoAlt,
         }
       />
 
-      <Section surface="soft" aria-label={`More about: ${title}`}>
+      <Section aria-label={`More about: ${title}`}>
         {sections.map(({ title: topic, text = [], points, steps }) => (
           <Topic key={topic} title={topic}>
             {text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

@@ -4,11 +4,9 @@ import CardPhoto from './CardPhoto.jsx';
 import TextLink from './TextLink.jsx';
 import { BOOK_LINK } from '../constants/navigation.js';
 
-// A photo of a barber at work. With a name it also shows what they are best at, and the whole card books with them.
-// photoAlt: what the photo shows, for people who can't see it.
+// A barber with a name: a photo, what they are best at, and the whole card books with them.
+// photoAlt: what the photo shows, for people who can't see it. For photos without a name, use <PhotoStrip>.
 export default function BarberCard({ name, specialty, bio, photo, photoAlt }) {
-  if (!name) return <Card className="shadow-sm" media={<CardPhoto photo={photo} alt={photoAlt} icon={faUser} className="h-80" />} />;
-
   return (
     <Card
       title={name}

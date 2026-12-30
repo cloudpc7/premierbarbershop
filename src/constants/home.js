@@ -49,25 +49,27 @@ export const REASONS = {
   ],
 };
 
-// Give a barber a name, specialty and bio to show them on their card: see components/BarberCard.jsx.
+// Give a barber a name, specialty and bio to show them on a card: see components/BarberCard.jsx. Without a name, only
+// the photo shows, in one row with the others.
 export const BARBERS = {
   title: 'Our Rialto barbers',
   intro: 'Book a cut with our team.',
   items: [
-    { photo: 'barber-1', photoAlt: 'A barber styling a customer in the chair' },
-    { photo: 'barber-2', photoAlt: 'A barber lining up the front of a customer’s hair with clippers' },
     { photo: 'barber-3', photoAlt: 'Barbers joking around while one of them cuts a customer’s hair' },
+    { photo: 'barber-2', photoAlt: 'A barber lining up the front of a customer’s hair with clippers' },
+    { photo: 'barber-1', photoAlt: 'A barber styling a customer in the chair' },
   ],
 };
 
 // Real reviews from Facebook, word for word.
 export const REVIEWS = {
   title: 'What clients say',
+  intro: 'Recommendations on Facebook, word for word.',
   items: [
-    { source: 'Recommends on Facebook', author: 'Ruben R.', date: 'February 2019', text: 'Barbers tend to new customers as if they were regulars!!!' },
-    { source: 'Recommends on Facebook', author: 'Otis B.', date: 'July 2018', text: 'Really great place good people and great customer services and work' },
-    { source: 'Recommends on Facebook', author: 'Shawnette J.', date: 'August 2017', text: 'Exceptional customer service....I respect their craft....they came through in a clutch!' },
+    { author: 'Ruben R.', date: 'February 2019', text: 'Barbers tend to new customers as if they were regulars!!!' },
+    { author: 'Otis B.', date: 'July 2018', text: 'Really great place good people and great customer services and work' },
+    { author: 'Shawnette J.', date: 'August 2017', text: 'Exceptional customer service....I respect their craft....they came through in a clutch!' },
   ],
 };
 
-export const BANNER = { title: 'Ready for a fresh cut?', action: 'Book your appointment' };
+export const BANNER = { title: 'Ready for a fresh cut?' };

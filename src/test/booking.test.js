@@ -9,7 +9,7 @@ beforeEach(() => jest.useFakeTimers({ now: new Date('2027-01-04T18:30:00Z') }));
 afterEach(() => jest.useRealTimers());
 
 test('only times when the shop is open, that are free and still to come, can be picked', () => {
-  expect(getFreeTimes('')).toEqual(['09:00', '10:00', '13:00', '14:00', '15:00']);
+  expect(getFreeTimes('')).toEqual([]); // first a day, then a time
   expect(getFreeTimes('2027-01-05')).toEqual(['09:00', '10:00', '13:00', '14:00', '15:00']);
   expect(getFreeTimes(SUNDAY)).toEqual(['10:00', '13:00', '14:00', '15:00']); // opens at 10
   expect(getFreeTimes(MONDAY)).toEqual(['13:00', '14:00', '15:00']);
@@ -27,12 +27,18 @@ test('another day keeps the time only if it is free there too', () => {
   const booking = { ...startBooking(), day: '2027-01-05', time: '09:00' };
   expect(withDay(booking, '2027-01-06').time).toBe('09:00');
   expect(withDay(booking, SUNDAY).time).toBe('');
+  expect(withDay(booking, '').time).toBe('');
 });
 
 test('the form starts with what is known, but not with a day that is over', () => {
   expect(startBooking({ service: 'Hot towel shave' })).toMatchObject({ service: 'Hot towel shave', barber: 'Any barber', day: '', time: '' });
   expect(startBooking({ day: '2027-01-05', time: '10:00', name: 'Sam' })).toMatchObject({ day: '2027-01-05', time: '10:00', name: 'Sam' });
   expect(startBooking({ day: '2027-01-03', time: '10:00' }).day).toBe('');
+});
+
+test('a missing time is only a problem once there is a day to pick it for', () => {
+  expect(getErrors(startBooking())).toMatchObject({ day: 'Choose a date.', time: false });
+  expect(getErrors({ ...startBooking(), day: MONDAY })).toMatchObject({ day: false, time: 'Pick a time.' });
 });
 
 test('a phone number needs 10 digits, in any style', () => {

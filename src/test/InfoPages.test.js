@@ -19,14 +19,16 @@ test.each([...SERVICE_PAGES, ...GUIDES])('$path is about one thing, and leads to
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title);
   expect(document.title).toBe(pages[path].title);
   sections.forEach((section) => expect(getMain().getByRole('heading', { level: 2, name: section.title })).toBeInTheDocument());
-  expect(getMain().getAllByRole('link', { name: 'Book your cut' })[0]).toHaveAttribute('href', '/book');
+  const toBook = getMain().getAllByRole('link', { name: 'Book now' });
+  expect(toBook).toHaveLength(2); // at the top and at the end
+  toBook.forEach((link) => expect(link).toHaveAttribute('href', '/book'));
   await expectNoA11yViolations(container);
 }, 20_000);
 
 test('there is a page for every service, and its button opens the form with that service', async () => {
   expect(SERVICE_PAGES.map(({ service }) => service)).toEqual(site.services);
   const { user } = open('/hot-towel-shave');
-  await user.click(getMain().getAllByRole('link', { name: 'Book your cut' })[0]);
+  await user.click(getMain().getAllByRole('link', { name: 'Book now' })[0]);
   expect(screen.getByRole('combobox', { name: 'Service' })).toHaveValue('Hot towel shave');
 });
 
@@ -43,6 +45,6 @@ test('the contact page has the hours and every way to reach the shop', async () 
   expect(getMain().getByRole('link', { name: '(909) 990-5119' })).toHaveAttribute('href', 'tel:+1-909-990-5119');
   expect(getMain().getByRole('link', { name: site.email })).toHaveAttribute('href', `mailto:${site.email}`);
   expect(getMain().getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
-  expect(getMain().getAllByRole('link', { name: 'Book online' })[0]).toHaveAttribute('href', '/book');
+  expect(getMain().getByRole('link', { name: 'Book now' })).toHaveAttribute('href', '/book');
   await expectNoA11yViolations(container);
 }, 20_000);

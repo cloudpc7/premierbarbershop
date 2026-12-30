@@ -16,8 +16,8 @@ const PLACEMENT = {
   },
   full: {
     window: 'm-0 h-dvh max-h-none w-full max-w-none translate-x-[calc((1-var(--shown))*100%)]',
-    bar: 'bg-bg-surface px-(--container-padding) py-2.5',
-    body: 'flex flex-col px-(--container-padding) pt-4 pb-6',
+    bar: 'container-page py-2.5',
+    body: 'container-page flex flex-col pt-4 pb-6',
   },
 };
 

@@ -63,7 +63,7 @@ Also good to know:
 
 To publish a newer version, run `npm run deploy`. That needs the Firebase account that owns the project: `npx firebase login:use` with its email address picks it for this folder. It checks the site afterwards. To take the site offline, run `npx firebase hosting:disable --project online`.
 
-Its headings use Bebas Neue, because [scripts/online.js](scripts/online.js) takes the paid heading font out. Once there is a license for this address, take that script out of `build:online` in [package.json](package.json).
+[scripts/online.js](scripts/online.js) takes the paid font out of it, which the site doesn't use: see [The fonts](#the-fonts).
 
 ## Search engines
 
@@ -118,7 +118,13 @@ The address, phone number and hours come from [src/constants/seo.js](src/constan
 
 ## The fonts
 
-All fonts come from the site itself. DM Sans and Bebas Neue are free and come with `npm install`. The headings use Route 66 NF, a [paid font](https://www.myfonts.com/collections/nicks-fonts-foundry). Its license doesn't let us share the file, so it isn't in Git. Put your licensed copy at `public/fonts/route66-nf.woff2`. Without it, the site works, but the headings show in another font.
+All fonts come from the site itself. DM Sans, for the text, and Bebas Neue, for the headings, are free and come with `npm install`.
+
+The design has Route 66 NF for the headings. That is a [paid font](https://www.myfonts.com/collections/nicks-fonts-foundry) that needs a license for the site's address, so the site uses Bebas Neue everywhere. To switch once there is a license:
+
+1. Put the file at `public/fonts/route66-nf.woff2`. It stays out of Git, because the license doesn't let us share it.
+2. In [index.html](index.html), change `data-font` to `premier`, and the address of the Bebas Neue file to `/fonts/route66-nf.woff2`.
+3. Take `node scripts/online.js` out of `build:online` in [package.json](package.json).
 
 ## Add a photo
 

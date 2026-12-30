@@ -18,7 +18,7 @@ export default function ComponentsPage() {
     <DemoPage title="Components" header={<Header />} footer={<Footer />}>
       <HomePage />
 
-      <Section surface="soft" title="A barber with a name" intro="How the cards look once you add names. These words are stand-ins.">
+      <Section title="A barber with a name" intro="How the cards look once you add names. These words are stand-ins.">
         <div className="grid-cards">
           {BARBERS.items.map(({ photo }) => (
             <BarberCard key={photo} photo={photo} name="Barber name" specialty="Specialty goes here" bio="Short bio goes here: years of experience and the cuts they do best." />

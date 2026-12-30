@@ -1,7 +1,9 @@
 /* Premier Barbers theme for Tailwind CSS v4
    Exported from the Figma file Route66Barbers (Premier Light mode; the site has no dark mode).
    Tokens only. Components and theme switching are in global.css. A new export asks Google for the fonts, with two lines
-   of @import here. Take them out again: the fonts are in fonts.css, which is faster. */
+   of @import here. Take them out again: the fonts are in fonts.css, which is faster.
+   Two colors differ from the design on purpose, so set them again too: accent-default is the red of the buttons, and
+   border-focus is black, because a red outline looks like an error. */
 @import "tailwindcss";
 
 /* Palette, type, radius, shadow and breakpoints */
@@ -221,7 +223,7 @@
   --t-text-link: var(--color-premier-red-700);
   --t-border-default: var(--color-route66-grey-200);
   --t-border-strong: var(--color-route66-grey-400);
-  --t-border-focus: var(--color-premier-red-600);
+  --t-border-focus: var(--color-premier-black-950);
   --t-brand-primary: var(--color-premier-red-700);
   --t-brand-primary-hover: var(--color-premier-red-800);
   --t-brand-primary-active: var(--color-premier-red-900);
@@ -229,7 +231,7 @@
   --t-brand-secondary: var(--color-premier-black-950);
   --t-brand-secondary-hover: var(--color-premier-black-800);
   --t-brand-on-secondary: var(--color-white);
-  --t-accent-default: var(--color-premier-red-600);
+  --t-accent-default: var(--color-premier-red-700);
   --t-accent-on-accent: var(--color-white);
   --t-feedback-error-bg: var(--color-route66-red-50);
   --t-feedback-error-border: var(--color-route66-red-300);
