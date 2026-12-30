@@ -1,0 +1,21 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: Route 66 NF by Nick's Fonts
+ * URL: https://www.myfonts.com/collections/nicks-fonts-foundry
+ *
+ * © 2026 MyFonts Inc. */
+
+/* The heading font. theme.css and global.css use it by this name. index.html loads the same file early: change it there too. */
+@font-face {
+  font-family: "Route 66 NF";
+  font-display: swap;
+  src: url("/fonts/route66-nf.woff2") format("woff2");
+}

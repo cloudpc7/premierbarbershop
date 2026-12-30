@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+coverage
+.firebase
+*.local
+
+# Settings can hold keys one day, so they stay out of Git.
+.env
+.env.*
+!.env.example
+
+# The full-size photos. The site uses the ones in optimized: see scripts/images.js.
+src/assets/originals/*
+!src/assets/originals/premier-icon.png
+!src/assets/originals/logo.png
+!src/assets/originals/logo-icon.png
+
+# The heading font. Its license doesn't let us share the file: see README.md.
+public/fonts/route66-nf.woff2
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

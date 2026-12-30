@@ -1,0 +1,375 @@
+/* Premier Barbers theme for Tailwind CSS v4
+   Exported from the Figma file Route66Barbers (Premier Light mode; the site has no dark mode).
+   Tokens only. Components and theme switching are in global.css. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/* Palette, type, radius, shadow and breakpoints */
+@theme static {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-premier-red-50: #fdf2f2;
+  --color-premier-red-100: #fce3e4;
+  --color-premier-red-200: #f9cbcd;
+  --color-premier-red-300: #f3a3a7;
+  --color-premier-red-400: #e96c72;
+  --color-premier-red-500: #db3d45;
+  --color-premier-red-600: #c62129;
+  --color-premier-red-700: #b3131b;
+  --color-premier-red-800: #8f1218;
+  --color-premier-red-900: #771418;
+  --color-premier-red-950: #41060a;
+  --color-premier-black-50: #f5f5f5;
+  --color-premier-black-100: #e6e6e6;
+  --color-premier-black-200: #cfcfcf;
+  --color-premier-black-300: #adadad;
+  --color-premier-black-400: #858585;
+  --color-premier-black-500: #696969;
+  --color-premier-black-600: #555555;
+  --color-premier-black-700: #454545;
+  --color-premier-black-800: #333333;
+  --color-premier-black-900: #1f1f1f;
+  --color-premier-black-950: #141414;
+  --color-route66-grey-50: #f6f6f6;
+  --color-route66-grey-100: #e7e7e7;
+  --color-route66-grey-200: #d1d1d1;
+  --color-route66-grey-300: #b0b0b0;
+  --color-route66-grey-400: #888888;
+  --color-route66-grey-500: #6d6d6d;
+  --color-route66-grey-600: #5d5d5d;
+  --color-route66-grey-700: #4f4f4f;
+  --color-route66-grey-800: #454545;
+  --color-route66-grey-900: #3d3d3d;
+  --color-route66-grey-950: #222222;
+  --color-route66-white-50: #fafafa;
+  --color-route66-white-100: #efefef;
+  --color-route66-white-200: #dcdcdc;
+  --color-route66-white-300: #bdbdbd;
+  --color-route66-white-400: #989898;
+  --color-route66-white-500: #7c7c7c;
+  --color-route66-white-600: #656565;
+  --color-route66-white-700: #525252;
+  --color-route66-white-800: #464646;
+  --color-route66-white-900: #3d3d3d;
+  --color-route66-white-950: #292929;
+  --color-route66-blue-50: #ebf6ff;
+  --color-route66-blue-100: #d1ebff;
+  --color-route66-blue-200: #aedcff;
+  --color-route66-blue-300: #76c9ff;
+  --color-route66-blue-400: #35a9ff;
+  --color-route66-blue-500: #077fff;
+  --color-route66-blue-600: #0058ff;
+  --color-route66-blue-700: #003fff;
+  --color-route66-blue-800: #0034d7;
+  --color-route66-blue-900: #0033aa;
+  --color-route66-blue-950: #062065;
+  --color-route66-red-50: #fff1f1;
+  --color-route66-red-100: #ffe4e4;
+  --color-route66-red-200: #ffccce;
+  --color-route66-red-300: #fea3a7;
+  --color-route66-red-400: #fd6f78;
+  --color-route66-red-500: #f73c4d;
+  --color-route66-red-600: #e41a36;
+  --color-route66-red-700: #c8102e;
+  --color-route66-red-800: #a1102c;
+  --color-route66-red-900: #8a112c;
+  --color-route66-red-950: #4d0413;
+  --color-route66-green-50: #f0fdf4;
+  --color-route66-green-100: #dcfce7;
+  --color-route66-green-200: #bbf7cf;
+  --color-route66-green-300: #85f0aa;
+  --color-route66-green-400: #49df7e;
+  --color-route66-green-500: #22cc5e;
+  --color-route66-green-600: #15a448;
+  --color-route66-green-700: #14813b;
+  --color-route66-green-800: #166533;
+  --color-route66-green-900: #14532c;
+  --color-route66-green-950: #052e15;
+  --color-route66-orange-50: #fff8eb;
+  --color-route66-orange-100: #feeac7;
+  --color-route66-orange-200: #fdd28a;
+  --color-route66-orange-300: #fcbb4d;
+  --color-route66-orange-400: #fbab24;
+  --color-route66-orange-500: #f59e0b;
+  --color-route66-orange-600: #d98b06;
+  --color-route66-orange-700: #b47409;
+  --color-route66-orange-800: #92610e;
+  --color-route66-orange-900: #78510f;
+  --color-route66-orange-950: #452c03;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Route 66 NF is not included: add your own @font-face for it. */
+  --font-display: "Route 66 NF", Impact, "Arial Narrow", sans-serif;
+
+  /* Mobile sizes; larger screens are set below */
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 2.75rem;
+  --text-hero--font-weight: 400;
+  --text-header: 1.875rem;
+  --text-header--line-height: 2.25rem;
+  --text-header--font-weight: 400;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--font-weight: 400;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.75rem;
+  --text-subtitle--font-weight: 500;
+  --text-card-title: 1.125rem;
+  --text-card-title--line-height: 1.625rem;
+  --text-card-title--font-weight: 500;
+  --text-body-large: 1rem;
+  --text-body-large--line-height: 1.5rem;
+  --text-body-large--font-weight: 400;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-button: 1rem;
+  --text-button--line-height: 1.5rem;
+  --text-button--font-weight: 600;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.25rem;
+  --text-caption--font-weight: 400;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-micro--font-weight: 400;
+  --text-logo: 1.375rem;
+  --text-logo--line-height: 2.25rem;
+  --text-logo--font-weight: 400;
+
+  --spacing: 0.25rem;
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+  --radius-button: var(--radius-lg);
+  --radius-input: var(--radius-lg);
+  --radius-card: var(--radius-xl);
+  --radius-badge: var(--radius-full);
+  --radius-modal: var(--radius-2xl);
+  --radius-image: var(--radius-lg);
+
+  --shadow-sm: 0 1px 2px 0 #00000014;
+  --shadow-md: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+  --shadow-lg: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  --shadow-xl: 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+/* Semantic colors, e.g. bg-bg-page, text-text-primary, bg-brand-primary */
+@theme inline {
+  --color-bg-page: var(--t-bg-page);
+  --color-bg-surface: var(--t-bg-surface);
+  --color-bg-muted: var(--t-bg-muted);
+  --color-bg-inverse: var(--t-bg-inverse);
+  --color-bg-disabled: var(--t-bg-disabled);
+  --color-text-primary: var(--t-text-primary);
+  --color-text-secondary: var(--t-text-secondary);
+  --color-text-muted: var(--t-text-muted);
+  --color-text-inverse: var(--t-text-inverse);
+  --color-text-inverse-muted: var(--t-text-inverse-muted);
+  --color-text-disabled: var(--t-text-disabled);
+  --color-text-link: var(--t-text-link);
+  --color-border-default: var(--t-border-default);
+  --color-border-strong: var(--t-border-strong);
+  --color-border-focus: var(--t-border-focus);
+  --color-brand-primary: var(--t-brand-primary);
+  --color-brand-primary-hover: var(--t-brand-primary-hover);
+  --color-brand-primary-active: var(--t-brand-primary-active);
+  --color-brand-on-primary: var(--t-brand-on-primary);
+  --color-brand-secondary: var(--t-brand-secondary);
+  --color-brand-secondary-hover: var(--t-brand-secondary-hover);
+  --color-brand-on-secondary: var(--t-brand-on-secondary);
+  --color-accent-default: var(--t-accent-default);
+  --color-accent-on-accent: var(--t-accent-on-accent);
+  --color-feedback-error-bg: var(--t-feedback-error-bg);
+  --color-feedback-error-border: var(--t-feedback-error-border);
+  --color-feedback-error-text: var(--t-feedback-error-text);
+  --color-feedback-success-bg: var(--t-feedback-success-bg);
+  --color-feedback-success-border: var(--t-feedback-success-border);
+  --color-feedback-success-text: var(--t-feedback-success-text);
+  --color-feedback-warning-bg: var(--t-feedback-warning-bg);
+  --color-feedback-warning-border: var(--t-feedback-warning-border);
+  --color-feedback-warning-text: var(--t-feedback-warning-text);
+  --color-feedback-info-bg: var(--t-feedback-info-bg);
+  --color-feedback-info-border: var(--t-feedback-info-border);
+  --color-feedback-info-text: var(--t-feedback-info-text);
+}
+
+:root, [data-theme="premier"] {
+  --t-bg-page: var(--color-white);
+  --t-bg-surface: var(--color-route66-white-50);
+  --t-bg-muted: var(--color-route66-grey-50);
+  --t-bg-inverse: var(--color-premier-black-950);
+  --t-bg-disabled: var(--color-route66-grey-100);
+  --t-text-primary: var(--color-premier-black-950);
+  --t-text-secondary: var(--color-route66-grey-600);
+  --t-text-muted: var(--color-route66-grey-500);
+  --t-text-inverse: var(--color-route66-white-50);
+  --t-text-inverse-muted: var(--color-route66-grey-300);
+  --t-text-disabled: var(--color-route66-grey-400);
+  --t-text-link: var(--color-premier-red-700);
+  --t-border-default: var(--color-route66-grey-200);
+  --t-border-strong: var(--color-route66-grey-400);
+  --t-border-focus: var(--color-premier-red-600);
+  --t-brand-primary: var(--color-premier-red-700);
+  --t-brand-primary-hover: var(--color-premier-red-800);
+  --t-brand-primary-active: var(--color-premier-red-900);
+  --t-brand-on-primary: var(--color-white);
+  --t-brand-secondary: var(--color-premier-black-950);
+  --t-brand-secondary-hover: var(--color-premier-black-800);
+  --t-brand-on-secondary: var(--color-white);
+  --t-accent-default: var(--color-premier-red-600);
+  --t-accent-on-accent: var(--color-white);
+  --t-feedback-error-bg: var(--color-route66-red-50);
+  --t-feedback-error-border: var(--color-route66-red-300);
+  --t-feedback-error-text: var(--color-route66-red-700);
+  --t-feedback-success-bg: var(--color-route66-green-50);
+  --t-feedback-success-border: var(--color-route66-green-300);
+  --t-feedback-success-text: var(--color-route66-green-800);
+  --t-feedback-warning-bg: var(--color-route66-orange-50);
+  --t-feedback-warning-border: var(--color-route66-orange-300);
+  --t-feedback-warning-text: var(--color-route66-orange-800);
+  --t-feedback-info-bg: var(--color-premier-black-50);
+  --t-feedback-info-border: var(--color-premier-black-200);
+  --t-feedback-info-text: var(--color-premier-black-800);
+}
+
+/* Re-map on every theme scope so nested themes resolve correctly */
+:root, [data-theme] {
+  --color-bg-page: var(--t-bg-page);
+  --color-bg-surface: var(--t-bg-surface);
+  --color-bg-muted: var(--t-bg-muted);
+  --color-bg-inverse: var(--t-bg-inverse);
+  --color-bg-disabled: var(--t-bg-disabled);
+  --color-text-primary: var(--t-text-primary);
+  --color-text-secondary: var(--t-text-secondary);
+  --color-text-muted: var(--t-text-muted);
+  --color-text-inverse: var(--t-text-inverse);
+  --color-text-inverse-muted: var(--t-text-inverse-muted);
+  --color-text-disabled: var(--t-text-disabled);
+  --color-text-link: var(--t-text-link);
+  --color-border-default: var(--t-border-default);
+  --color-border-strong: var(--t-border-strong);
+  --color-border-focus: var(--t-border-focus);
+  --color-brand-primary: var(--t-brand-primary);
+  --color-brand-primary-hover: var(--t-brand-primary-hover);
+  --color-brand-primary-active: var(--t-brand-primary-active);
+  --color-brand-on-primary: var(--t-brand-on-primary);
+  --color-brand-secondary: var(--t-brand-secondary);
+  --color-brand-secondary-hover: var(--t-brand-secondary-hover);
+  --color-brand-on-secondary: var(--t-brand-on-secondary);
+  --color-accent-default: var(--t-accent-default);
+  --color-accent-on-accent: var(--t-accent-on-accent);
+  --color-feedback-error-bg: var(--t-feedback-error-bg);
+  --color-feedback-error-border: var(--t-feedback-error-border);
+  --color-feedback-error-text: var(--t-feedback-error-text);
+  --color-feedback-success-bg: var(--t-feedback-success-bg);
+  --color-feedback-success-border: var(--t-feedback-success-border);
+  --color-feedback-success-text: var(--t-feedback-success-text);
+  --color-feedback-warning-bg: var(--t-feedback-warning-bg);
+  --color-feedback-warning-border: var(--t-feedback-warning-border);
+  --color-feedback-warning-text: var(--t-feedback-warning-text);
+  --color-feedback-info-bg: var(--t-feedback-info-bg);
+  --color-feedback-info-border: var(--t-feedback-info-border);
+  --color-feedback-info-text: var(--t-feedback-info-text);
+}
+
+:root { color-scheme: light; }
+
+/* Layout tokens, e.g. h-(--nav-height), px-(--container-padding) */
+:root {
+  --container-max: 24.375rem;
+  --container-padding: 1rem;
+  --section-padding-y: 3rem;
+  --section-gap: 2rem;
+  --stack-gap: 1rem;
+  --grid-columns: 4;
+  --grid-gutter: 1rem;
+  --card-padding: 1rem;
+  --nav-height: 4rem;
+  --hero-min-height: 30rem;
+  --hero-image-height: 17.5rem;
+  --button-height: 2.75rem;
+  --button-padding-x: 1.25rem;
+  --input-height: 2.75rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-hero: 3.5rem;
+    --text-hero--line-height: 3.75rem;
+    --text-header: 2.25rem;
+    --text-header--line-height: 2.5rem;
+    --text-title: 1.75rem;
+    --text-title--line-height: 2rem;
+    --text-subtitle: 1.5rem;
+    --text-subtitle--line-height: 2rem;
+    --text-card-title: 1.25rem;
+    --text-card-title--line-height: 1.75rem;
+    --text-body-large: 1.125rem;
+    --text-body-large--line-height: 1.75rem;
+    --container-max: 48rem;
+    --container-padding: 2rem;
+    --section-padding-y: 4rem;
+    --section-gap: 3rem;
+    --stack-gap: 1.25rem;
+    --grid-columns: 8;
+    --grid-gutter: 1.5rem;
+    --card-padding: 1.25rem;
+    --nav-height: 4.5rem;
+    --hero-min-height: 35rem;
+    --hero-image-height: 25rem;
+    --button-padding-x: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --text-hero: 4.5rem;
+    --text-hero--line-height: 4.75rem;
+    --text-header: 3rem;
+    --text-header--line-height: 3.25rem;
+    --text-title: 2rem;
+    --text-title--line-height: 2.25rem;
+    --container-max: 80rem;
+    --container-padding: 4rem;
+    --section-padding-y: 6rem;
+    --section-gap: 4rem;
+    --stack-gap: 1.5rem;
+    --grid-columns: 12;
+    --grid-gutter: 2rem;
+    --card-padding: 1.5rem;
+    --nav-height: 5rem;
+    --hero-min-height: 40rem;
+    --hero-image-height: 32.5rem;
+    --button-height: 3rem;
+    --input-height: 3rem;
+  }
+}
+
+/* Display styles are uppercase in the design */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  text-transform: uppercase;
+}
+
+@utility display-header {
+  font-family: var(--font-display);
+  font-size: var(--text-header);
+  line-height: var(--text-header--line-height);
+  text-transform: uppercase;
+}

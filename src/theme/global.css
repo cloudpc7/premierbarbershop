@@ -1,0 +1,301 @@
+/* Premier Barbers global styles. Requires theme.css in the same folder.
+   Switch on <html> or any section:
+     data-theme="premier" | "route66"
+     data-font="premier" | "bold" | "classic"                              */
+@import "./theme.css";
+
+/* ---------- Color themes: only what differs from Premier ---------- */
+[data-theme="route66"] {
+  --t-bg-inverse: var(--color-route66-grey-950);
+  --t-text-primary: var(--color-route66-grey-950);
+  --t-text-link: var(--color-route66-blue-900);
+  --t-border-focus: var(--color-route66-blue-600);
+  --t-brand-primary: var(--color-route66-blue-900);
+  --t-brand-primary-hover: var(--color-route66-blue-800);
+  --t-brand-primary-active: var(--color-route66-blue-950);
+  --t-brand-on-primary: var(--color-white);
+  --t-brand-secondary: var(--color-route66-red-700);
+  --t-brand-secondary-hover: var(--color-route66-red-800);
+  --t-brand-on-secondary: var(--color-white);
+  --t-accent-default: var(--color-route66-orange-500);
+  --t-accent-on-accent: var(--color-route66-grey-950);
+  --t-feedback-info-bg: var(--color-route66-blue-50);
+  --t-feedback-info-border: var(--color-route66-blue-200);
+  --t-feedback-info-text: var(--color-route66-blue-800);
+}
+
+/* ---------- Font themes ---------- */
+:root, [data-font="premier"] {
+  --font-display: "Route 66 NF", "Bebas Neue", Impact, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+[data-font="bold"] {
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+[data-font="classic"] {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  body, [data-theme], [data-font] {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+  }
+  body {
+    background: var(--color-bg-page);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  :focus-visible { outline: 2px solid var(--surface-accent, var(--color-border-focus)); outline-offset: 2px; }
+  [id] { scroll-margin-top: var(--nav-height); }
+}
+
+/* ---------- Type ---------- */
+@utility display-* {
+  font-family: var(--font-display);
+  font-size: --value(--text-*);
+  line-height: --value(--text-*--line-height);
+  text-transform: uppercase;
+}
+
+/* ---------- Layout ---------- */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+@utility section {
+  padding-block: var(--section-padding-y);
+  background: var(--surface-bg, transparent);
+  color: var(--surface-fg, inherit);
+}
+@utility stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+@utility grid-cards {
+  display: grid;
+  gap: var(--grid-gutter);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+@utility text-subdued {
+  color: var(--surface-muted, var(--color-text-secondary));
+}
+
+/* ---------- Surface variants (add to a section) ---------- */
+@utility surface-page { --surface-bg: var(--color-bg-page); }
+@utility surface-soft { --surface-bg: var(--color-bg-surface); }
+@utility surface-muted { --surface-bg: var(--color-bg-muted); }
+@utility surface-inverse {
+  --surface-bg: var(--color-bg-inverse);
+  --surface-fg: var(--color-text-inverse);
+  --surface-muted: var(--color-text-inverse-muted);
+  --surface-accent: var(--color-text-inverse);
+  --surface-on-accent: var(--color-bg-inverse);
+}
+@utility surface-brand {
+  --surface-bg: var(--color-brand-primary);
+  --surface-fg: var(--color-brand-on-primary);
+  --surface-muted: var(--color-brand-on-primary);
+  --surface-accent: var(--color-brand-on-primary);
+  --surface-on-accent: var(--color-brand-primary);
+}
+
+/* ---------- Buttons: base + variant + size ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--button-height);
+  padding-inline: var(--button-padding-x);
+  border: 2px solid var(--btn-border, var(--btn-bg, transparent));
+  border-radius: var(--radius-button);
+  background: var(--btn-bg, transparent);
+  color: var(--btn-fg, inherit);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  font-weight: var(--text-button--font-weight);
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+  &:hover { background: var(--btn-hover-bg); color: var(--btn-hover-fg, var(--btn-fg)); border-color: var(--btn-hover-bg); }
+  &:disabled, &[aria-disabled="true"] {
+    background: var(--color-bg-disabled);
+    border-color: var(--color-bg-disabled);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+}
+@utility btn-primary {
+  --btn-bg: var(--color-brand-primary);
+  --btn-fg: var(--color-brand-on-primary);
+  --btn-hover-bg: var(--color-brand-primary-hover);
+}
+@utility btn-secondary {
+  --btn-bg: var(--color-brand-secondary);
+  --btn-fg: var(--color-brand-on-secondary);
+  --btn-hover-bg: var(--color-brand-secondary-hover);
+}
+@utility btn-outline {
+  --btn-bg: transparent;
+  --btn-border: var(--surface-accent, var(--color-brand-primary));
+  --btn-fg: var(--surface-accent, var(--color-brand-primary));
+  --btn-hover-bg: var(--surface-accent, var(--color-brand-primary));
+  --btn-hover-fg: var(--surface-on-accent, var(--color-brand-on-primary));
+}
+@utility btn-block { width: 100%; }
+
+/* ---------- Links ---------- */
+@utility link {
+  color: var(--surface-accent, var(--color-text-link));
+  font-weight: 600;
+  &:hover { text-decoration: underline; }
+}
+@utility nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  &:hover, &[aria-current="page"] { color: var(--surface-accent, var(--color-brand-primary)); }
+}
+
+/* ---------- Cards ---------- */
+@utility card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  padding: var(--card-padding);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+@utility card-title {
+  font-size: var(--text-card-title);
+  line-height: var(--text-card-title--line-height);
+  font-weight: var(--text-card-title--font-weight);
+}
+@utility card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+}
+
+/* ---------- Form ---------- */
+@utility field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+@utility input {
+  width: 100%;
+  min-height: var(--input-height);
+  padding-inline: 0.75rem;
+  font-size: var(--text-body);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-input);
+  &::placeholder { color: var(--color-text-muted); }
+  &[aria-invalid="true"], &[data-invalid] { border-color: var(--color-feedback-error-text); }
+  &[aria-expanded="true"] { border-color: var(--color-border-focus); box-shadow: inset 0 0 0 1px var(--color-border-focus); }
+  &:disabled { background: var(--color-bg-disabled); color: var(--color-text-disabled); }
+}
+@utility field-error { color: var(--color-feedback-error-text); }
+
+/* Time slots: a label with a radio button in it. The inner shadow makes the border look 2px wide without moving anything. */
+@utility choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  cursor: pointer;
+  &:hover { border-color: var(--color-border-focus); }
+  &:has(:checked) {
+    background: var(--color-feedback-info-bg);
+    color: var(--color-feedback-info-text);
+    border-color: var(--color-border-focus);
+    box-shadow: inset 0 0 0 1px var(--color-border-focus);
+  }
+  &:has(:disabled) { background: var(--color-bg-disabled); color: var(--color-text-disabled); border-color: var(--color-border-default); cursor: not-allowed; }
+}
+@utility calendar-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  &:hover { box-shadow: inset 0 0 0 1px var(--color-border-focus); }
+  &[aria-selected="true"] { background: var(--color-brand-primary); color: var(--color-brand-on-primary); }
+  &:disabled { color: var(--color-text-disabled); box-shadow: none; cursor: not-allowed; }
+}
+
+/* ---------- Alerts ---------- */
+@utility alert {
+  padding: var(--card-padding);
+  border: 1px solid var(--alert-border);
+  border-radius: var(--radius-card);
+  background: var(--alert-bg);
+  color: var(--alert-text);
+}
+@utility alert-error {
+  --alert-bg: var(--color-feedback-error-bg);
+  --alert-border: var(--color-feedback-error-border);
+  --alert-text: var(--color-feedback-error-text);
+}
+@utility alert-success {
+  --alert-bg: var(--color-feedback-success-bg);
+  --alert-border: var(--color-feedback-success-border);
+  --alert-text: var(--color-feedback-success-text);
+}
+@utility alert-warning {
+  --alert-bg: var(--color-feedback-warning-bg);
+  --alert-border: var(--color-feedback-warning-border);
+  --alert-text: var(--color-feedback-warning-text);
+}
+@utility alert-info {
+  --alert-bg: var(--color-feedback-info-bg);
+  --alert-border: var(--color-feedback-info-border);
+  --alert-text: var(--color-feedback-info-text);
+}
+
+/* ---------- For the components in src/components ---------- */
+/* Cards, alerts and windows have a background of their own, so the colors of the section around them stop there. */
+@utility surface-reset {
+  --surface-fg: initial;
+  --surface-muted: initial;
+  --surface-accent: initial;
+  --surface-on-accent: initial;
+}
+/* The page behind an open window doesn't scroll. It always keeps room for the scroll bar, so nothing moves. */
+html { scrollbar-gutter: stable; }
+html:has(dialog:modal) { overflow: hidden; }
+/* The turning stripes of a barber pole. See Pole.jsx. */
+@utility pole-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-brand-primary) 0 8px,
+    var(--color-brand-on-primary) 8px 12px,
+    var(--color-brand-secondary) 12px 20px,
+    var(--color-brand-on-primary) 20px 24px
+  );
+  transform: skewX(-45deg);
+  animation: pole 700ms linear infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes pole { to { transform: translateX(-24px) skewX(-45deg); } }
