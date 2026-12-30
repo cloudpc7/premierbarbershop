@@ -4,7 +4,7 @@ import Card from './Card.jsx';
 // source: where it was written, such as "Recommends on Facebook". date: "February 2019".
 export default function ReviewCard({ source, author, date, children }) {
   return (
-    <Card>
+    <Card className="card-pole">
       <figure className="flex flex-1 flex-col gap-(--stack-gap)">
         <p className="text-caption text-subdued">{source}</p>
         <blockquote>{children}</blockquote>

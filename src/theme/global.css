@@ -193,6 +193,21 @@
   border-radius: var(--radius-image);
 }
 
+/* A still barber pole along the top edge, for the few cards that should stand out. The stripes of Pole.jsx turn. */
+@utility card-pole {
+  --pole: 0.5rem;
+  padding-top: calc(var(--card-padding) + var(--pole));
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--color-accent-default) 0 8px,
+      var(--color-accent-on-accent) 8px 12px,
+      var(--color-brand-secondary) 12px 20px,
+      var(--color-accent-on-accent) 20px 24px
+    ) border-box top / 100% var(--pole) no-repeat,
+    var(--color-bg-surface);
+}
+
 /* ---------- Form ---------- */
 @utility field {
   display: flex;
